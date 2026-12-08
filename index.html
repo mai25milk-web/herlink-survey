@@ -68,6 +68,8 @@ h1{margin:8px 0 16px;font-size:24px;line-height:1.5}
 .sw{display:block;height:44px;border-radius:8px;margin-bottom:6px;border:1px solid rgba(0,0,0,.06)}
 .swbox .box{padding:8px;text-align:center}
 .swbox .box::after{display:none}
+.bluebox .sw{height:72px}
+.bluebox .sub{font-size:10px}
 .sw{position:relative}
 .swbox input:checked + .box .sw::after{content:"";position:absolute;inset:0;margin:auto;width:28px;height:28px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231f6fc9' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .palbox .box{padding-top:44px}
@@ -170,37 +172,21 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 <div id="pairs"></div>
 </section>
 
+
 <section class="q">
-<h2><span class="n">4</span>配色は、どれがいちばん近いですか</h2>
-<p class="hint">実際のサイトで使われている色の組み合わせを8つ選びました。帯の幅は、サイトで使うおおよその量です（左ほど多く使います）。どれも、地の色は白です。8番は、上村様の 1 to 1 シートの色です。</p>
-<div class="grid g2" id="pals"></div>
+<h2><span class="n">4</span>メインの青を、1色選んでください</h2>
+<p class="hint">ホームページでいちばん多く使う青です（見出し・ボタン・帯など）。実際のサイトで使われている青と、上村様の 1 to 1 シートの青を並べました。背景や差し色は、選んでいただいた青に合わせてこちらで組みます。</p>
+<div class="grid g4" id="blues"></div>
 </section>
 
 <section class="q">
-<h2><span class="n">5</span>青の好みを、もう少しだけ教えてください</h2>
-<p class="hint">4で選んだ配色を、この好みに合わせて調整します。</p>
-
-<label class="tl">① 明るさ</label>
-<div class="bar" style="background:linear-gradient(90deg,#d6ecfb,#8cc8f0,#3d9be0,#1f6fc9,#1b3f8f,#14224a)"></div>
-<div class="grid g6" id="light"></div>
-
-<label class="tl" style="margin-top:20px">② 色み</label>
-<div class="bar" style="background:linear-gradient(90deg,#1aa59a,#1a93b8,#1f7fd0,#2c5fd6,#4a4fc9,#5b4bb0)"></div>
-<div class="grid g6" id="hue"></div>
-
-<label class="tl" style="margin-top:20px">③ 鮮やかさ</label>
-<div class="bar" style="background:linear-gradient(90deg,#8a9fb3,#4a83c4,#0a6ee6)"></div>
-<div class="grid g3" id="sat"></div>
-</section>
-
-<section class="q">
-<h2><span class="n">6</span>雰囲気に近い言葉を、3つまで選んでください</h2>
+<h2><span class="n">5</span>雰囲気に近い言葉を、3つまで選んでください</h2>
 <p class="hint"><span class="cnt" id="wc">0</span> / 3 選択中</p>
 <div class="grid g4" id="words"></div>
 </section>
 
 <section class="q">
-<h2><span class="n">7</span>今のロゴの青緑に、色を合わせますか</h2>
+<h2><span class="n">6</span>今のロゴの青緑に、色を合わせますか</h2>
 <p class="hint">今のロゴは、青緑（ティール）の輪です。</p>
 <div class="grid g3">
 <label class="opt"><input type="radio" name="logo" value="合わせたい"><span class="box"><span class="ttl">合わせたい</span></span></label>
@@ -210,7 +196,7 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 </section>
 
 <section class="q">
-<h2><span class="n">8</span>ほかに教えてください（あれば）</h2>
+<h2><span class="n">7</span>ほかに教えてください（あれば）</h2>
 <label class="tl" for="like">「こんな感じが好き」というサイト（URLと、どこが好きか）</label>
 <textarea id="like" name="like"></textarea>
 <label class="tl" for="ng">「こうはしたくない」という雰囲気や色</label>
@@ -279,13 +265,14 @@ var PAIRS=[
 ];
 var CIR='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯';
 function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-document.getElementById('pals').innerHTML=PALS.map(function(p,i){var n=i+1;
- var cs=p.c.map(function(x){return '<i style="flex:'+x[2]+';background:'+x[0]+'"></i>'}).join('');
- var ls=p.c.map(function(x){return '<span><b style="background:'+x[0]+'"></b>'+esc(x[1])+'</span>'}).join('');
- return '<label class="opt palbox"><input type="radio" name="pal" value="'+n+'. '+esc(p.name)+'"><span class="box"><span class="pick">これにする</span>'+
- '<span class="pbar">'+cs+'</span><span class="plist">'+ls+'</span>'+
- '<span class="ttl">'+n+'. '+esc(p.name)+'</span><span class="sub">'+esc(p.sub)+'</span>'+
- '</span></label>';}).join('')+'<label class="opt"><input type="radio" name="pal" value="おまかせ"><span class="box"><span class="ttl">おまかせ</span><span class="sub">ほかの答えから決めてください</span></span></label>';
+var BLUES=[
+ ['空色','#0399e0','SateBiz'],['やわらかい青','#4681c3','丸の内イノベーションパートナーズ'],['はっきりした青','#0a6ecb','Goodpatch Anywhere'],['コバルト','#0164eb','コサウェル'],
+ ['ロイヤルブルー','#164fb7','PERSOL MIRAIZ'],['落ち着いた青','#155aa8','Findy'],['くすみブルー','#5888ac','上村様の 1 to 1 シート'],['グレイッシュブルー','#738fb5','NewsPicks Brand Design'],
+ ['紺','#0b3364','JAFTAS'],['くすんだ紺','#2c5c7c','Mobitect'],['青緑','#46bbbc','丸の内イノベーションパートナーズ（今のロゴに近い）'],['くすみ水色','#a5cfde','丸の内イノベーションパートナーズ']
+];
+document.getElementById('blues').innerHTML=BLUES.map(function(x,i){var n=i+1;
+ return '<label class="opt swbox bluebox"><input type="radio" name="pal" value="'+n+'. '+esc(x[0])+'（'+x[1]+'）"><span class="box"><span class="sw" style="background:'+x[1]+'"></span><span class="ttl">'+n+'. '+esc(x[0])+'</span><span class="sub">'+esc(x[2])+'</span></span></label>';
+}).join('')+'<label class="opt swbox bluebox"><input type="radio" name="pal" value="おまかせ"><span class="box"><span class="sw" style="background:repeating-linear-gradient(45deg,#eef2f7 0 8px,#fff 8px 16px)"></span><span class="ttl">おまかせ</span><span class="sub">ほかの答えから決めてください</span></span></label>';
 document.getElementById('moods').innerHTML=MOODS.map(function(m,i){var n=i+1;
  return '<div class="mood" id="mood'+n+'"><img src="img/mood/m'+(n<10?'0':'')+n+'.jpg" alt="'+esc(m[0])+'" loading="lazy">'+
  '<div class="mt">'+CIR[i]+' '+esc(m[0])+'</div><div class="ms">'+esc(m[1])+'<br><a href="'+m[3]+'" target="_blank" rel="noopener">'+esc(m[2])+'</a></div>'+
@@ -304,7 +291,7 @@ document.getElementById('pairs').innerHTML=PAIRS.map(function(p,i){
 }).join('');
 function sw(id,name,arr){document.getElementById(id).innerHTML=arr.map(function(x){
  return '<label class="opt swbox"><input type="radio" name="'+name+'" value="'+x[0]+'（'+x[1]+'）"><span class="box"><span class="sw" style="background:'+x[3]+'"></span><span class="ttl">'+x[0]+'</span><span class="sub">'+x[1]+'<br>'+x[2]+'</span></span></label>';}).join('')}
-sw('light','light',LIGHT);sw('hue','hue',HUE);sw('sat','sat',SAT);
+
 document.getElementById('words').innerHTML=WORDS.map(function(w){return '<label class="opt word"><input type="checkbox" name="w" value="'+w+'"><span class="box"><span class="ttl">'+w+'</span></span></label>'}).join('');
 var wbox=document.getElementById('words');
 wbox.addEventListener('change',function(e){var on=wbox.querySelectorAll('input:checked');if(on.length>3){e.target.checked=false;on=wbox.querySelectorAll('input:checked')}document.getElementById('wc').textContent=on.length});
@@ -323,11 +310,10 @@ text='【ハーリンク HPアンケート】\n'+
  '1. デザインの方向：'+val('dir')+'\n　メモ：'+txt('dirnote')+'\n'+
  '2. 好きな雰囲気：'+(likes.join('、')||'（なし）')+'\n　苦手な雰囲気：'+(ngs.join('、')||'（なし）')+'\n　好きなところ：'+txt('moodnote')+'\n'+
  '3. 細かい好み\n'+prs+'\n'+
- '4. 配色：'+val('pal')+'\n'+
- '5. 青の好み：明るさ '+val('light')+'／色み '+val('hue')+'／鮮やかさ '+val('sat')+'\n'+
- '6. 雰囲気の言葉：'+ws+'\n'+
- '7. ロゴの青緑：'+val('logo')+'\n'+
- '8. 好きなサイト：'+txt('like')+'\n　したくない雰囲気：'+txt('ng')+'\n　そのほか：'+txt('free');
+ '4. メインの青：'+val('pal')+'\n'+
+ '5. 雰囲気の言葉：'+ws+'\n'+
+ '6. ロゴの青緑：'+val('logo')+'\n'+
+ '7. 好きなサイト：'+txt('like')+'\n　したくない雰囲気：'+txt('ng')+'\n　そのほか：'+txt('free');
  document.getElementById('out').textContent=text;
  var r=document.getElementById('result');r.style.display='block';r.scrollIntoView({behavior:'smooth'});
 });
