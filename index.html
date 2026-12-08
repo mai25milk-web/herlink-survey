@@ -56,6 +56,11 @@ h1{margin:8px 0 16px;font-size:24px;line-height:1.5}
 .mock .band{background:var(--s);padding:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .mock .band span{background:var(--bg);border-radius:6px;padding:6px 4px;text-align:center}
 .mock .band em{display:block;font-style:normal;font-weight:800;font-size:13px;color:var(--b);line-height:1.2}
+.pbar{display:flex;height:120px;border-radius:10px;overflow:hidden;border:1px solid #e1e6ee;margin-bottom:8px}
+.pbar i{display:block;height:100%}
+.plist{display:flex;flex-wrap:wrap;gap:6px 12px;margin:2px 0 8px;font-size:12px;color:#4a5568}
+.plist span{display:inline-flex;align-items:center;gap:4px}
+.plist b{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.1)}
 .chips{display:flex;gap:4px;margin-top:6px}
 .chips i{display:block;width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.08)}
 /* 色の帯 */
@@ -167,7 +172,7 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 
 <section class="q">
 <h2><span class="n">4</span>配色は、どれがいちばん近いですか</h2>
-<p class="hint">実際のサイトで使われている色の組み合わせを8つ選び、ハーリンクの最初の画面に当てはめました。8番は、上村様の 1 to 1 シートの色です。</p>
+<p class="hint">実際のサイトで使われている色の組み合わせを8つ選びました。帯の幅は、サイトで使うおおよその量です（左ほど多く使います）。どれも、地の色は白です。8番は、上村様の 1 to 1 シートの色です。</p>
 <div class="grid g2" id="pals"></div>
 </section>
 
@@ -233,14 +238,14 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 
 <script>
 var PALS=[
- {name:'ロイヤルブルー × ピンク・ミント',sub:'PERSOL MIRAIZ の色。女性向けを甘くしすぎない',hb:'#164fb7',ht:'#fff',b:'#164fb7',s:'#fef2f4',a:'#ef839b',a2:'#2ccd95',bg:'#ffffff',t:'#1f2a3c',dk:1},
- {name:'淡い青 × 赤・ピーチ',sub:'HERSTORY の色（女性向けマーケティングの会社）',hb:'#dcebfd',ht:'#1f2a3c',b:'#dc154a',s:'#f3f6fe',a:'#fcdbbc',bg:'#ffffff',t:'#1f2a3c'},
- {name:'青 × ピンクベージュ',sub:'Goodpatch Anywhere の色。青1色を温かい地に',hb:'#0a6ecb',ht:'#fff',b:'#0a6ecb',s:'#e2d6d6',a:'#e2d6d6',bg:'#ffffff',t:'#1f2a3c',dk:1},
- {name:'水色 × 紺・ベージュ',sub:'JAFTAS の色。信頼感と親しみやすさ',hb:'#d2eff8',ht:'#0b3364',b:'#0b3364',s:'#f5f5f5',a:'#0091db',a2:'#cda37b',bg:'#ffffff',t:'#0b3364'},
- {name:'淡い水色 × コバルト',sub:'コサウェル の色。すっきり今っぽい',hb:'#ebf6ff',ht:'#04376f',b:'#0164eb',s:'#e4f3ff',a:'#bde1ff',bg:'#ffffff',t:'#04376f'},
- {name:'くすみ水色 × 青・青緑',sub:'丸の内イノベーションパートナーズ の色。今のロゴの青緑も入る',hb:'#a5cfde',ht:'#17324a',b:'#2e5f9e',s:'#a5cfde',a:'#46bbbc',a2:'#4681c3',bg:'#ffffff',t:'#17324a'},
- {name:'グレイッシュブルー × 黄・コーラル',sub:'NewsPicks Brand Design の色。明るく遊び心',hb:'#e2e9f4',ht:'#222222',b:'#222222',s:'#e2e9f4',a:'#f0806c',a2:'#fce773',bg:'#ffffff',t:'#222222'},
- {name:'くすみブルー × 藤色',sub:'上村様の 1 to 1 シートの色。上品・大人っぽい',hb:'#5888ac',ht:'#fff',b:'#3f6f94',s:'#ede6ed',a:'#92bdd1',bg:'#ffffff',t:'#2c3440',dk:1}
+ {name:'ロイヤルブルー × ピンク・ミント',c:[['#fef2f4','淡いピンク',2],['#164fb7','ロイヤルブルー',3],['#ef839b','ピンク',1],['#2ccd95','ミント',1]],sub:'PERSOL MIRAIZ の色。女性向けを甘くしすぎない',hb:'#164fb7',ht:'#fff',b:'#164fb7',s:'#fef2f4',a:'#ef839b',a2:'#2ccd95',bg:'#ffffff',t:'#1f2a3c',dk:1},
+ {name:'淡い青 × 赤・ピーチ',c:[['#dcebfd','淡い青',3],['#1f2a3c','紺（文字）',1],['#fcdbbc','ピーチ',1.5],['#dc154a','赤',1]],sub:'HERSTORY の色（女性向けマーケティングの会社）',hb:'#dcebfd',ht:'#1f2a3c',b:'#dc154a',s:'#f3f6fe',a:'#fcdbbc',bg:'#ffffff',t:'#1f2a3c'},
+ {name:'青 × ピンクベージュ',c:[['#e2d6d6','ピンクベージュ',3],['#0a6ecb','青',3]],sub:'Goodpatch Anywhere の色。青1色を温かい地に',hb:'#0a6ecb',ht:'#fff',b:'#0a6ecb',s:'#e2d6d6',a:'#e2d6d6',bg:'#ffffff',t:'#1f2a3c',dk:1},
+ {name:'水色 × 紺・ベージュ',c:[['#d2eff8','水色',3],['#0b3364','紺',2],['#0091db','青',1],['#cda37b','ベージュ',1]],sub:'JAFTAS の色。信頼感と親しみやすさ',hb:'#d2eff8',ht:'#0b3364',b:'#0b3364',s:'#f5f5f5',a:'#0091db',a2:'#cda37b',bg:'#ffffff',t:'#0b3364'},
+ {name:'淡い水色 × コバルト',c:[['#ebf6ff','淡い水色',3],['#bde1ff','水色',1.5],['#0164eb','コバルト',2],['#04376f','紺（文字）',1]],sub:'コサウェル の色。すっきり今っぽい',hb:'#ebf6ff',ht:'#04376f',b:'#0164eb',s:'#e4f3ff',a:'#bde1ff',bg:'#ffffff',t:'#04376f'},
+ {name:'くすみ水色 × 青・青緑',c:[['#a5cfde','くすみ水色',3],['#2e5f9e','青',1.5],['#4681c3','明るい青',1],['#46bbbc','青緑',1]],sub:'丸の内イノベーションパートナーズ の色。今のロゴの青緑も入る',hb:'#a5cfde',ht:'#17324a',b:'#2e5f9e',s:'#a5cfde',a:'#46bbbc',a2:'#4681c3',bg:'#ffffff',t:'#17324a'},
+ {name:'グレイッシュブルー × 黄・コーラル',c:[['#e2e9f4','グレイッシュブルー',3],['#738fb5','くすみ青',1],['#222222','黒（文字）',1],['#f0806c','コーラル',1],['#fce773','黄',1]],sub:'NewsPicks Brand Design の色。明るく遊び心',hb:'#e2e9f4',ht:'#222222',b:'#222222',s:'#e2e9f4',a:'#f0806c',a2:'#fce773',bg:'#ffffff',t:'#222222'},
+ {name:'くすみブルー × 藤色',c:[['#ede6ed','藤色',3],['#5888ac','くすみブルー',3],['#92bdd1','水色',1]],sub:'上村様の 1 to 1 シートの色。上品・大人っぽい',hb:'#5888ac',ht:'#fff',b:'#3f6f94',s:'#ede6ed',a:'#92bdd1',bg:'#ffffff',t:'#2c3440',dk:1}
 ];
 var LIGHT=[['1','淡い水色','やさしい・軽い','#d6ecfb'],['2','水色','爽やか・親しみ','#8cc8f0'],['3','明るい青','明るい・元気','#3d9be0'],['4','はっきりした青','信頼・ビジネス','#1f6fc9'],['5','深い青','知的・落ち着き','#1b3f8f'],['6','紺','高級感・重厚','#14224a']];
 var HUE=[['A','青緑','ナチュラル','#1aa59a'],['B','ターコイズ','海・リゾート','#1a93b8'],['C','まっすぐな青','王道・誠実','#1f7fd0'],['D','コバルト','鮮やか・先進的','#2c5fd6'],['E','群青','華やか・個性','#4a4fc9'],['F','紫寄りの青','上品・女性らしさ','#5b4bb0']];
@@ -275,13 +280,11 @@ var PAIRS=[
 var CIR='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯';
 function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 document.getElementById('pals').innerHTML=PALS.map(function(p,i){var n=i+1;
+ var cs=p.c.map(function(x){return '<i style="flex:'+x[2]+';background:'+x[0]+'"></i>'}).join('');
+ var ls=p.c.map(function(x){return '<span><b style="background:'+x[0]+'"></b>'+esc(x[1])+'</span>'}).join('');
  return '<label class="opt palbox"><input type="radio" name="pal" value="'+n+'. '+esc(p.name)+'"><span class="box"><span class="pick">これにする</span>'+
- '<span class="mock'+(p.dk?' dk':'')+'" style="--hb:'+p.hb+';--ht:'+p.ht+';--b:'+p.b+';--s:'+p.s+';--a:'+p.a+';--a2:'+(p.a2||p.a)+';--bg:'+p.bg+';--t:'+p.t+'">'+
- '<span class="hd"><span class="logo">HerLink</span><span class="nav"><i></i><i></i><b>無料相談</b></span></span>'+
- '<span class="hero"><strong>女性に選ばれる、<br>日本と世界のマーケティング</strong><small>SNS運用・台湾進出・日本進出</small><b>詳しく見る</b></span>'+
- '<span class="band"><span><em>17年</em>Web・SNS</span><span><em>13人</em>専門チーム</span><span><em>台湾</em>進出支援</span></span>'+
- '</span><span class="ttl">'+n+'. '+esc(p.name)+'</span><span class="sub">'+esc(p.sub)+'</span>'+
- '<span class="chips">'+[p.hb,p.b,p.s,p.a,p.a2].filter(function(c,j,arr){return c&&arr.indexOf(c)===j}).map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</span>'+
+ '<span class="pbar">'+cs+'</span><span class="plist">'+ls+'</span>'+
+ '<span class="ttl">'+n+'. '+esc(p.name)+'</span><span class="sub">'+esc(p.sub)+'</span>'+
  '</span></label>';}).join('')+'<label class="opt"><input type="radio" name="pal" value="おまかせ"><span class="box"><span class="ttl">おまかせ</span><span class="sub">ほかの答えから決めてください</span></span></label>';
 document.getElementById('moods').innerHTML=MOODS.map(function(m,i){var n=i+1;
  return '<div class="mood" id="mood'+n+'"><img src="img/mood/m'+(n<10?'0':'')+n+'.jpg" alt="'+esc(m[0])+'" loading="lazy">'+
