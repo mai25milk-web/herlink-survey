@@ -40,21 +40,22 @@ h1{margin:8px 0 16px;font-size:24px;line-height:1.5}
 .links{font-size:12px;color:#5a6577}
 .links a{color:#1f6fc9}
 /* 配色の見本 */
-.mock{display:block;--m:#1f6fc9;--s:#e8f2fc;--a:#f2c14e;--bg:#fff;--t:#1f2a3c;border-radius:8px;overflow:hidden;border:1px solid #e1e6ee;background:var(--bg);margin-bottom:10px;font-size:10px;color:var(--t)}
+.mock{display:block;--hb:#1f6fc9;--ht:#fff;--b:#1f6fc9;--s:#e8f2fc;--a:#f2c14e;--bg:#fff;--t:#1f2a3c;border-radius:8px;overflow:hidden;border:1px solid #e1e6ee;background:var(--bg);margin-bottom:10px;font-size:10px;color:var(--t)}
 .mock .hd{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--bg)}
-.mock .logo{font-weight:800;color:var(--m);font-size:12px;letter-spacing:.02em}
+.mock .logo{font-weight:800;color:var(--b);font-size:12px;letter-spacing:.02em}
 .mock .nav{display:flex;gap:6px;align-items:center}
 .mock .nav i{display:block;width:18px;height:3px;border-radius:2px;background:var(--t);opacity:.35}
-.mock .nav b{display:block;background:var(--a);color:#fff;border-radius:999px;padding:2px 8px;font-size:9px}
-.mock .hero{display:block;background:var(--m);color:#fff;padding:16px 12px 18px;position:relative;overflow:hidden}
-.mock .hero::after{content:"";position:absolute;right:-24px;top:-20px;width:110px;height:110px;border-radius:50%;background:var(--s);opacity:.35}
+.mock .nav b{display:block;background:var(--b);color:#fff;border-radius:999px;padding:2px 8px;font-size:9px}
+.mock .hero{display:block;background:var(--hb);color:var(--ht);padding:16px 12px 18px;position:relative;overflow:hidden}
+.mock .hero::after{content:"";position:absolute;right:-24px;top:-20px;width:110px;height:110px;border-radius:50%;background:var(--a);opacity:.92}
+.mock .hero::before{content:"";position:absolute;right:56px;bottom:-14px;width:36px;height:36px;border-radius:50%;background:var(--a2,var(--a));opacity:.95}
 .mock .hero strong{display:block;font-size:14px;line-height:1.4;position:relative}
 .mock .hero small{display:block;opacity:.85;margin:4px 0 8px;position:relative}
-.mock .hero b{display:inline-block;background:#fff;color:var(--m);border-radius:999px;padding:3px 10px;font-size:9px;position:relative}
+.mock .hero b{display:inline-block;background:var(--b);color:#fff;border-radius:999px;padding:3px 10px;font-size:9px;position:relative}
+.mock.dk .hero b{background:#fff;color:var(--hb)}
 .mock .band{background:var(--s);padding:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .mock .band span{background:var(--bg);border-radius:6px;padding:6px 4px;text-align:center}
-.mock .band em{display:block;font-style:normal;font-weight:800;font-size:13px;color:var(--m);line-height:1.2}
-.mock .band span:nth-child(2) em{color:var(--a)}
+.mock .band em{display:block;font-style:normal;font-weight:800;font-size:13px;color:var(--b);line-height:1.2}
 .chips{display:flex;gap:4px;margin-top:6px}
 .chips i{display:block;width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.08)}
 /* 色の帯 */
@@ -166,7 +167,7 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 
 <section class="q">
 <h2><span class="n">4</span>配色は、どれがいちばん近いですか</h2>
-<p class="hint">ホームページの最初の画面を、6つの配色で並べました。メインの色・背景・差し色の組み合わせです。</p>
+<p class="hint">実際のサイトで使われている色の組み合わせを8つ選び、ハーリンクの最初の画面に当てはめました。8番は、上村様の 1 to 1 シートの色です。</p>
 <div class="grid g2" id="pals"></div>
 </section>
 
@@ -232,12 +233,14 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 
 <script>
 var PALS=[
- {id:'P1',name:'くすみブルー × 藤色',sub:'上品・大人っぽい。1 to 1 シートに近い',m:'#5f82a6',s:'#e6e1ec',a:'#8e7ba3',bg:'#fbfafc',t:'#2c3440'},
- {id:'P2',name:'明るい青 × 白',sub:'爽やか・信頼。A案に近い',m:'#2a7fd4',s:'#e3f0fb',a:'#f2a541',bg:'#ffffff',t:'#1f2a3c'},
- {id:'P3',name:'紺 × 水色',sub:'知的・スタイリッシュ。B案に近い',m:'#17295a',s:'#cfe6f7',a:'#4fa8e0',bg:'#f6f9fc',t:'#17202f'},
- {id:'P4',name:'青緑 × 白',sub:'今のロゴに近い。ナチュラル',m:'#178f98',s:'#e2f3f2',a:'#e8956b',bg:'#ffffff',t:'#1d2b2e'},
- {id:'P5',name:'コバルト × ラベンダー',sub:'華やか・先進的',m:'#2f5fd8',s:'#ebe8fb',a:'#8a73d8',bg:'#ffffff',t:'#1e2440'},
- {id:'P6',name:'ネイビー × ベージュ',sub:'落ち着き・高級感',m:'#283c5e',s:'#eee6da',a:'#b08d5e',bg:'#fcfaf7',t:'#232a36'}
+ {name:'ロイヤルブルー × ピンク・ミント',sub:'PERSOL MIRAIZ の色。女性向けを甘くしすぎない',hb:'#164fb7',ht:'#fff',b:'#164fb7',s:'#fef2f4',a:'#ef839b',a2:'#2ccd95',bg:'#ffffff',t:'#1f2a3c',dk:1},
+ {name:'淡い青 × 赤・ピーチ',sub:'HERSTORY の色（女性向けマーケティングの会社）',hb:'#dcebfd',ht:'#1f2a3c',b:'#dc154a',s:'#f3f6fe',a:'#fcdbbc',bg:'#ffffff',t:'#1f2a3c'},
+ {name:'青 × ピンクベージュ',sub:'Goodpatch Anywhere の色。青1色を温かい地に',hb:'#0a6ecb',ht:'#fff',b:'#0a6ecb',s:'#e2d6d6',a:'#e2d6d6',bg:'#ffffff',t:'#1f2a3c',dk:1},
+ {name:'水色 × 紺・ベージュ',sub:'JAFTAS の色。信頼感と親しみやすさ',hb:'#d2eff8',ht:'#0b3364',b:'#0b3364',s:'#f5f5f5',a:'#0091db',a2:'#cda37b',bg:'#ffffff',t:'#0b3364'},
+ {name:'淡い水色 × コバルト',sub:'コサウェル の色。すっきり今っぽい',hb:'#ebf6ff',ht:'#04376f',b:'#0164eb',s:'#e4f3ff',a:'#bde1ff',bg:'#ffffff',t:'#04376f'},
+ {name:'くすみ水色 × 青・青緑',sub:'丸の内イノベーションパートナーズ の色。今のロゴの青緑も入る',hb:'#a5cfde',ht:'#17324a',b:'#2e5f9e',s:'#a5cfde',a:'#46bbbc',a2:'#4681c3',bg:'#ffffff',t:'#17324a'},
+ {name:'グレイッシュブルー × 黄・コーラル',sub:'NewsPicks Brand Design の色。明るく遊び心',hb:'#e2e9f4',ht:'#222222',b:'#222222',s:'#e2e9f4',a:'#f0806c',a2:'#fce773',bg:'#ffffff',t:'#222222'},
+ {name:'くすみブルー × 藤色',sub:'上村様の 1 to 1 シートの色。上品・大人っぽい',hb:'#5888ac',ht:'#fff',b:'#3f6f94',s:'#ede6ed',a:'#92bdd1',bg:'#ffffff',t:'#2c3440',dk:1}
 ];
 var LIGHT=[['1','淡い水色','やさしい・軽い','#d6ecfb'],['2','水色','爽やか・親しみ','#8cc8f0'],['3','明るい青','明るい・元気','#3d9be0'],['4','はっきりした青','信頼・ビジネス','#1f6fc9'],['5','深い青','知的・落ち着き','#1b3f8f'],['6','紺','高級感・重厚','#14224a']];
 var HUE=[['A','青緑','ナチュラル','#1aa59a'],['B','ターコイズ','海・リゾート','#1a93b8'],['C','まっすぐな青','王道・誠実','#1f7fd0'],['D','コバルト','鮮やか・先進的','#2c5fd6'],['E','群青','華やか・個性','#4a4fc9'],['F','紫寄りの青','上品・女性らしさ','#5b4bb0']];
@@ -271,16 +274,15 @@ var PAIRS=[
 ];
 var CIR='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯';
 function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-document.getElementById('pals').innerHTML=PALS.map(function(p){
- return '<label class="opt palbox"><input type="radio" name="pal" value="'+p.id.replace('P','')+'. '+esc(p.name)+'"><span class="box"><span class="pick">これにする</span>'+
- '<span class="mock" style="--m:'+p.m+';--s:'+p.s+';--a:'+p.a+';--bg:'+p.bg+';--t:'+p.t+'">'+
+document.getElementById('pals').innerHTML=PALS.map(function(p,i){var n=i+1;
+ return '<label class="opt palbox"><input type="radio" name="pal" value="'+n+'. '+esc(p.name)+'"><span class="box"><span class="pick">これにする</span>'+
+ '<span class="mock'+(p.dk?' dk':'')+'" style="--hb:'+p.hb+';--ht:'+p.ht+';--b:'+p.b+';--s:'+p.s+';--a:'+p.a+';--a2:'+(p.a2||p.a)+';--bg:'+p.bg+';--t:'+p.t+'">'+
  '<span class="hd"><span class="logo">HerLink</span><span class="nav"><i></i><i></i><b>無料相談</b></span></span>'+
  '<span class="hero"><strong>女性に選ばれる、<br>日本と世界のマーケティング</strong><small>SNS運用・台湾進出・日本進出</small><b>詳しく見る</b></span>'+
  '<span class="band"><span><em>17年</em>Web・SNS</span><span><em>13人</em>専門チーム</span><span><em>台湾</em>進出支援</span></span>'+
- '</span><span class="ttl">'+p.id.replace('P','')+'. '+esc(p.name)+'</span><span class="sub">'+esc(p.sub)+'</span>'+
- '<span class="chips"><i style="background:'+p.m+'"></i><i style="background:'+p.s+'"></i><i style="background:'+p.a+'"></i><i style="background:'+p.bg+'"></i></span>'+
- '</span></label>';
-}).join('')+'<label class="opt"><input type="radio" name="pal" value="おまかせ"><span class="box"><span class="ttl">おまかせ</span><span class="sub">ほかの答えから決めてください</span></span></label>';
+ '</span><span class="ttl">'+n+'. '+esc(p.name)+'</span><span class="sub">'+esc(p.sub)+'</span>'+
+ '<span class="chips">'+[p.hb,p.b,p.s,p.a,p.a2].filter(function(c,j,arr){return c&&arr.indexOf(c)===j}).map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</span>'+
+ '</span></label>';}).join('')+'<label class="opt"><input type="radio" name="pal" value="おまかせ"><span class="box"><span class="ttl">おまかせ</span><span class="sub">ほかの答えから決めてください</span></span></label>';
 document.getElementById('moods').innerHTML=MOODS.map(function(m,i){var n=i+1;
  return '<div class="mood" id="mood'+n+'"><img src="img/mood/m'+(n<10?'0':'')+n+'.jpg" alt="'+esc(m[0])+'" loading="lazy">'+
  '<div class="mt">'+CIR[i]+' '+esc(m[0])+'</div><div class="ms">'+esc(m[1])+'<br><a href="'+m[3]+'" target="_blank" rel="noopener">'+esc(m[2])+'</a></div>'+
