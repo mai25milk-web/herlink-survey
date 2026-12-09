@@ -146,8 +146,8 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 <p class="part">Ⅰ　今回のホームページの方向</p>
 
 <section class="q">
-<h2><span class="n">1</span>この方向で合っていますか</h2>
-<p class="hint">面談と 1 to 1 シートから、こちらでまとめました。</p>
+<h2><span class="n">1</span>今回のホームページの概要</h2>
+<p class="hint">面談と 1 to 1 シートから、こちらでまとめました。違うところがあれば教えてください。</p>
 <dl class="sum">
 <div><dt>来てほしい方</dt><dd>・女性向けの商品やサービスを持つ、国内の会社・お店（アパレル・美容・住宅・講座など）<br>・台湾に進出したい日本の会社<br>・日本に進出したい海外の会社</dd></div>
 <div><dt>役割</dt><dd>名刺交換やご紹介でご覧になった方が、実績とお客様の声を見て「ハーリンクにお願いしたい」と思い、お問い合わせにつながる</dd></div>
@@ -364,7 +364,7 @@ var likes=[],ngs=[];MOODS.forEach(function(m,i){var c=document.querySelector('in
 var prs=PAIRS.map(function(p,i){return '　'+p[0]+'：'+val('pr'+i)}).join('\n');
 var ctas=[].map.call(document.querySelectorAll('input[name="cta"]:checked'),function(x){return x.value}).join('・')||'（未回答）';
 text='【ハーリンク HPアンケート】\n'+
- '1. 方向の確認：'+val('sum')+'\n　直したいところ：'+txt('sumnote')+'\n'+
+ '1. 概要：'+val('sum')+'\n　直したいところ：'+txt('sumnote')+'\n'+
  '2. キャッチ：'+val('catch')+'\n　メモ：'+txt('catchnote')+'\n'+
  '3. デザインイメージ：'+val('dir')+'\n　メモ：'+txt('dirnote')+'\n'+
  '4. 好きな雰囲気：'+(likes.join('、')||'（なし）')+'\n　苦手な雰囲気：'+(ngs.join('、')||'（なし）')+'\n　好きなところ：'+txt('moodnote')+'\n'+
