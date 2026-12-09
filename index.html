@@ -101,7 +101,8 @@ textarea:focus{outline:none;border-color:#1f6fc9}
 .bgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:480px;margin:0 auto 12px}
 .bgrid label{position:relative;display:block;cursor:pointer}
 .bgrid input{position:absolute;opacity:0;pointer-events:none}
-.bgrid span{display:block;aspect-ratio:1;border-radius:8px;border:1px solid rgba(0,0,0,.06);transition:transform .1s}
+.bgrid em{display:block;font-style:normal;font-size:11px;line-height:1.3;text-align:center;margin-top:4px;color:#3a4556;word-break:keep-all;overflow-wrap:normal}
+.bgrid span{position:relative;display:block;aspect-ratio:1;border-radius:8px;border:1px solid rgba(0,0,0,.06);transition:transform .1s}
 .bgrid input:checked+span{outline:3px solid #1f2a3c;outline-offset:2px;transform:scale(.94)}
 .bgrid input:checked+span::after{content:"";position:absolute;inset:0;margin:auto;width:26px;height:26px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231f2a3c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
 .bgrid input:focus-visible+span{outline:3px solid #1f6fc9;outline-offset:2px}
@@ -221,17 +222,7 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 
 
 <section class="q">
-<h2><span class="n">5</span>青色のイメージは、どれに近いですか</h2>
-<p class="hint">近いものを1つタップしてください。左ほど緑がかった青、右ほど紫がかった青です。上ほど明るく、下ほど濃くなります。</p>
-<div class="baxis"><span>← 緑がかった青</span><span>紫がかった青 →</span></div>
-<div class="bgrid" id="bgrid"></div>
-<div class="grid g2">
-<label class="opt"><input type="radio" name="blue" value="おまかせ"><span class="box"><span class="ttl">おまかせ</span></span></label>
-</div>
-</section>
-
-<section class="q">
-<h2><span class="n">6</span>雰囲気に近い言葉を、3つまで選んでください</h2>
+<h2><span class="n">5</span>雰囲気に近い言葉を、3つまで選んでください</h2>
 <p class="hint"><span class="cnt" id="wc">0</span> / 3 選択中</p>
 <div class="grid g4" id="words"></div>
 </section>
@@ -239,7 +230,7 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 <p class="part">Ⅲ　お問い合わせの受け先</p>
 
 <section class="q">
-<h2><span class="n">7</span>ホームページからのお問い合わせの受け先を教えてください</h2>
+<h2><span class="n">6</span>ホームページからのお問い合わせの受け先を教えてください</h2>
 <p class="hint">ホームページに載せる連絡先と、フォームの送り先です。分かるところだけで大丈夫です。</p>
 <label class="tl">ボタンにするもの（いくつでも）</label>
 <div class="grid g2" id="cta">
@@ -261,7 +252,7 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 <p class="part">Ⅳ　そのほか</p>
 
 <section class="q">
-<h2><span class="n">8</span>他にもご要望があれば教えてください</h2>
+<h2><span class="n">7</span>他にもご要望があれば教えてください</h2>
 <label class="tl" for="like">「こんな感じが好き」というサイト（URLと、どこが好きか）</label>
 <textarea id="like" name="like"></textarea>
 <label class="tl" for="ng">「こうはしたくない」という雰囲気や色</label>
@@ -304,8 +295,6 @@ document.getElementById('pairs').innerHTML=PAIRS.map(function(p,i){
  '<label class="mid"><input type="radio" class="n" name="pr'+i+'" value="どちらでも"><span>どちらでも</span></label>'+
  '<label><input type="radio" class="l" name="pr'+i+'" value="'+esc(p[2])+'"><span>'+esc(p[2])+'</span></label></div></div>';
 }).join('');
-var BGRID=[["#baebf3", "#bae0f3", "#bad5f3", "#baccf3", "#bac1f3"], ["#87dbe8", "#87c8e8", "#87b6e8", "#87a6e8", "#8794e8"], ["#4fc6d8", "#4fabd8", "#4f92d8", "#4f7bd8", "#4f62d8"], ["#2ba3b6", "#2b87b6", "#2b6eb6", "#2b57b6", "#2b3db6"], ["#1f6e7a", "#1f5c7a", "#1f4b7a", "#1f3c7a", "#1f2b7a"]];
-document.getElementById('bgrid').innerHTML=BGRID.map(function(row,r){return row.map(function(c,k){return '<label><input type="radio" name="blue" value="上から'+(r+1)+'段目・左から'+(k+1)+'列目（'+c+'）" aria-label="上から'+(r+1)+'段目・左から'+(k+1)+'列目"><span style="background:'+c+'"></span></label>'}).join('')}).join('');
 document.getElementById('words').innerHTML=WORDS.map(function(w){return '<label class="opt word"><input type="checkbox" name="w" value="'+w+'"><span class="box"><span class="ttl">'+w+'</span></span></label>'}).join('');
 var wbox=document.getElementById('words');
 wbox.addEventListener('change',function(e){var on=wbox.querySelectorAll('input:checked');if(on.length>3){e.target.checked=false;on=wbox.querySelectorAll('input:checked')}document.getElementById('wc').textContent=on.length});
@@ -325,10 +314,9 @@ document.getElementById('f').addEventListener('submit',function(e){
  '2. 強み\n　1）'+txt('str1')+'\n　2）'+txt('str2')+'\n　3）'+txt('str3')+'\n　お客様から言われること：'+txt('voice')+'\n'+
  '3. デザインイメージ：'+val('dir')+'\n　メモ：'+txt('dirnote')+'\n'+
  '4. 細かい好み\n'+prs+'\n'+
- '5. 青色のイメージ：'+val('blue')+'\n'+
- '6. 雰囲気の言葉：'+ws+'\n'+
- '7. お問い合わせ　ボタン：'+ctas+'\n　受け取るメール：'+txt('mail')+'\n　公式LINE：'+txt('line')+'\n　SNS：'+txt('sns')+'\n　電話：'+txt('tel')+'\n'+
- '8. ご要望　好きなサイト：'+txt('like')+'\n　したくない雰囲気：'+txt('ng')+'\n　そのほか：'+txt('free');
+ '5. 雰囲気の言葉：'+ws+'\n'+
+ '6. お問い合わせ　ボタン：'+ctas+'\n　受け取るメール：'+txt('mail')+'\n　公式LINE：'+txt('line')+'\n　SNS：'+txt('sns')+'\n　電話：'+txt('tel')+'\n'+
+ '7. ご要望　好きなサイト：'+txt('like')+'\n　したくない雰囲気：'+txt('ng')+'\n　そのほか：'+txt('free');
  document.getElementById('out').textContent=text;
  var r=document.getElementById('result');r.style.display='block';r.scrollIntoView({behavior:'smooth'});
 });
