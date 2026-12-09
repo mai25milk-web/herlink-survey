@@ -86,7 +86,16 @@ h1{margin:8px 0 16px;font-size:24px;line-height:1.5}
 @media(max-width:560px){.g4{grid-template-columns:repeat(3,1fr)}}
 textarea{width:100%;min-height:88px;border:2px solid #e1e6ee;border-radius:12px;padding:12px;font:inherit;font-size:16px;resize:vertical}
 textarea:focus{outline:none;border-color:#1f6fc9}
-label.tl{display:block;font-weight:700;font-size:15px;margin:12px 0 6px}
+.ipt{width:100%;min-height:48px;border:2px solid #e1e6ee;border-radius:12px;padding:10px 12px;font:inherit;font-size:16px}
+.ipt:focus{outline:none;border-color:#1f6fc9}
+.part{margin:48px 0 0;font-size:13px;font-weight:700;letter-spacing:.12em;color:#5f7b9c}
+.part:first-child{margin-top:8px}
+.sum{margin:0 0 16px;border-top:1px solid #edf0f5}
+.sum div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #edf0f5}
+.sum dt{font-weight:700;font-size:14px;color:#1f2a3c}
+.sum dd{margin:0;font-size:15px;line-height:1.7}
+.catch{display:block;font-weight:700;font-size:17px;line-height:1.5;padding-right:32px}
+@media(max-width:560px){.sum div{grid-template-columns:1fr;gap:4px}}label.tl{display:block;font-weight:700;font-size:15px;margin:12px 0 6px}
 .cnt{font-size:13px;color:#1f6fc9;font-weight:700}
 .send{margin-top:32px;text-align:center}
 button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 32px;font-size:16px;font-weight:700;min-height:48px}
@@ -128,14 +137,53 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 <div class="wrap">
 <header>
 <p class="en">HERLINK WEBSITE RENEWAL</p>
-<h1>ハーリンク様<br>ホームページのデザインと色のアンケート</h1>
-<p class="lead">新しいホームページの雰囲気を決めるためのアンケートです。近いものをタップで選んでください。5〜10分ほどで終わります。<br>迷ったら「おまかせ」や空欄のままで大丈夫です。最後のボタンで、回答をLINEかコピーでお送りいただけます。</p>
+<h1>ハーリンク様<br>新しいホームページのアンケート</h1>
+<p class="lead">はじめに、今回のホームページの方向をまとめました。合っているかをご確認ください。そのあと、デザインと色の好み、お問い合わせの受け先を伺います。近いものをタップで選んでください。10分ほどで終わります。<br>迷ったら「おまかせ」や空欄のままで大丈夫です。最後のボタンで、回答をLINEかコピーでお送りいただけます。</p>
 </header>
 
 <form id="f" novalidate>
 
+<p class="part">Ⅰ　今回のホームページの方向</p>
+
 <section class="q">
-<h2><span class="n">1</span>デザインの方向は、どちらが近いですか</h2>
+<h2><span class="n">1</span>この方向で合っていますか</h2>
+<p class="hint">面談と 1 to 1 シートから、こちらでまとめました。</p>
+<dl class="sum">
+<div><dt>来てほしい方</dt><dd>・女性向けの商品やサービスを持つ、国内の会社・お店（アパレル・美容・住宅・講座など）<br>・台湾に進出したい日本の会社<br>・日本に進出したい海外の会社</dd></div>
+<div><dt>ホームページの役割</dt><dd>名刺交換やご紹介でご覧になった方が、実績とお客様の声を見て「ハーリンクにお願いしたい」と思い、お問い合わせにつながる</dd></div>
+<div><dt>見せ方</dt><dd>「SNSの会社」ではなく、「日本と世界の女性をターゲットにしたマーケティング会社」。SNS運用・ホームページ・台湾進出支援・日本進出支援を伝える</dd></div>
+<div><dt>イメージ</dt><dd>スタイリッシュで、青が基調。女性向けに強いが、甘すぎない（お客様は男女どちらもいるため）</dd></div>
+<div><dt>しっかり見せるもの</dt><dd>お客様の声・実績の数字・チーム</dd></div>
+<div><dt>ことば</dt><dd>日本語・英語・繁体字中国語で切り替え</dd></div>
+</dl>
+<div class="grid g2">
+<label class="opt"><input type="radio" name="sum" value="合っている"><span class="box"><span class="ttl">合っている</span></span></label>
+<label class="opt"><input type="radio" name="sum" value="直したいところがある"><span class="box"><span class="ttl">直したいところがある</span></span></label>
+</div>
+<label class="tl" for="sumnote">直したいところ・足したいこと（あれば）</label>
+<textarea id="sumnote" name="sumnote" placeholder="例：いちばん来てほしいのは台湾進出の会社。チームは見せなくてよい"></textarea>
+</section>
+
+<section class="q">
+<h2><span class="n">2</span>最初の画面に出す言葉（キャッチ）は、どれが近いですか</h2>
+<p class="hint">ホームページを開いて最初に目に入る、いちばん大きな言葉です。あとから直せます。</p>
+<div class="grid">
+<label class="opt"><input type="radio" name="catch" value="今のまま「女性顧客の獲得に強い、日本と世界のマーケティングパートナー」"><span class="box"><span class="sub">今のホームページの言葉</span><span class="catch">女性顧客の獲得に強い、<br>日本と世界のマーケティングパートナー</span></span></label>
+<label class="opt"><input type="radio" name="catch" value="案「女性に選ばれる仕組みを、日本から世界へ」"><span class="box"><span class="sub">案（1 to 1 シートの「選ばれる仕組みを設計」から）</span><span class="catch">女性に選ばれる仕組みを、<br>日本から世界へ</span></span></label>
+<label class="opt"><input type="radio" name="catch" value="案「市場をつなぎ、価値を広げる。」"><span class="box"><span class="sub">案（今のホームページのもう一つの言葉）</span><span class="catch">市場をつなぎ、価値を広げる。</span></span></label>
+<div class="grid g2">
+<label class="opt"><input type="radio" name="catch" value="おまかせ"><span class="box"><span class="ttl">おまかせ</span><span class="sub">2案のデザインで、いくつか試します</span></span></label>
+<label class="opt"><input type="radio" name="catch" value="自分で考えたい"><span class="box"><span class="ttl">ほかの言葉がよい</span><span class="sub">下の欄に書いてください</span></span></label>
+</div>
+</div>
+<label class="tl" for="catchnote">入れたい言葉・使いたくない言葉（あれば）</label>
+<textarea id="catchnote" name="catchnote" placeholder="例：「台湾」という言葉を入れたい"></textarea>
+</section>
+
+<p class="part">Ⅱ　デザインと色</p>
+
+<section class="q">
+<h2><span class="n">3</span>デザインの方向は、どちらが近いですか</h2>
 <p class="hint">雰囲気と構成の参考です。文章・写真・ロゴはまねしません。</p>
 <div class="grid">
 <label class="opt"><input type="radio" name="dir" value="A案　信頼・人（明るい青＋人の写真）"><span class="box">
@@ -158,7 +206,7 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 </section>
 
 <section class="q">
-<h2><span class="n">2</span>この雰囲気は、好きですか・苦手ですか</h2>
+<h2><span class="n">4</span>この雰囲気は、好きですか・苦手ですか</h2>
 <p class="hint">いろいろな雰囲気のサイトを16個並べました。直感で「好き」「苦手」をタップしてください。どちらでもないものは、そのままで大丈夫です。色ではなく、<b>雰囲気</b>で選んでください（色はあとの質問で調整します）。</p>
 <p class="hint"><span class="cnt" id="mc">好き 0 ／ 苦手 0</span></p>
 <div class="grid g2" id="moods"></div>
@@ -167,26 +215,26 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 </section>
 
 <section class="q">
-<h2><span class="n">3</span>細かい好みを、左右から選んでください</h2>
+<h2><span class="n">5</span>細かい好みを、左右から選んでください</h2>
 <p class="hint">近いほうをタップしてください。どちらでもよければ「どちらでも」で大丈夫です。</p>
 <div id="pairs"></div>
 </section>
 
 
 <section class="q">
-<h2><span class="n">4</span>メインの青を、1色選んでください</h2>
+<h2><span class="n">6</span>メインの青を、1色選んでください</h2>
 <p class="hint">ホームページでいちばん多く使う青です（見出し・ボタン・帯など）。実際のサイトで使われている青と、上村様の 1 to 1 シートの青を並べました。背景や差し色は、選んでいただいた青に合わせてこちらで組みます。</p>
 <div class="grid g4" id="blues"></div>
 </section>
 
 <section class="q">
-<h2><span class="n">5</span>雰囲気に近い言葉を、3つまで選んでください</h2>
+<h2><span class="n">7</span>雰囲気に近い言葉を、3つまで選んでください</h2>
 <p class="hint"><span class="cnt" id="wc">0</span> / 3 選択中</p>
 <div class="grid g4" id="words"></div>
 </section>
 
 <section class="q">
-<h2><span class="n">6</span>今のロゴの青緑に、色を合わせますか</h2>
+<h2><span class="n">8</span>今のロゴの青緑に、色を合わせますか</h2>
 <p class="hint">今のロゴは、青緑（ティール）の輪です。</p>
 <div class="grid g3">
 <label class="opt"><input type="radio" name="logo" value="合わせたい"><span class="box"><span class="ttl">合わせたい</span></span></label>
@@ -195,8 +243,49 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 </div>
 </section>
 
+<p class="part">Ⅲ　お問い合わせの受け先と進め方</p>
+
 <section class="q">
-<h2><span class="n">7</span>ほかに教えてください（あれば）</h2>
+<h2><span class="n">9</span>お問い合わせの受け先を教えてください</h2>
+<p class="hint">ホームページに載せる連絡先と、フォームの送り先です。分かるところだけで大丈夫です。</p>
+<label class="tl">ボタンにするもの（いくつでも）</label>
+<div class="grid g2" id="cta">
+<label class="opt"><input type="checkbox" name="cta" value="無料相談の申し込み（フォーム）"><span class="box"><span class="ttl">無料相談の申し込み</span><span class="sub">フォーム</span></span></label>
+<label class="opt"><input type="checkbox" name="cta" value="公式LINE"><span class="box"><span class="ttl">公式LINE</span></span></label>
+<label class="opt"><input type="checkbox" name="cta" value="資料請求"><span class="box"><span class="ttl">資料請求</span></span></label>
+<label class="opt"><input type="checkbox" name="cta" value="電話"><span class="box"><span class="ttl">電話</span></span></label>
+</div>
+<label class="tl" for="mail">フォームの内容を受け取るメールアドレス</label>
+<input class="ipt" type="email" id="mail" name="mail" placeholder="例：〇〇@her-link.jp" autocomplete="off">
+<label class="tl" for="line">公式LINEのURL（今のホームページのものでよければ「今のまま」）</label>
+<input class="ipt" type="text" id="line" name="line" placeholder="例：今のまま">
+<label class="tl" for="sns">ホームページに載せるSNS（Instagram・YouTube・TikTok など。URLかアカウント名）</label>
+<textarea id="sns" name="sns" placeholder="例：Instagram @herlink_xxx"></textarea>
+<label class="tl" for="tel">載せる電話番号（載せない場合は空欄）</label>
+<input class="ipt" type="tel" id="tel" name="tel" autocomplete="off">
+</section>
+
+<section class="q">
+<h2><span class="n">10</span>進め方について教えてください</h2>
+<label class="tl">デザインや文章を確認されるのは</label>
+<div class="grid g2">
+<label class="opt"><input type="radio" name="who" value="上村だけ"><span class="box"><span class="ttl">上村だけ</span></span></label>
+<label class="opt"><input type="radio" name="who" value="ほかにも見る方がいる"><span class="box"><span class="ttl">ほかにも見る方がいる</span><span class="sub">下の欄にどなたか</span></span></label>
+</div>
+<label class="tl">ホームページの文章は</label>
+<div class="grid g2">
+<label class="opt"><input type="radio" name="text" value="こちらで書いてよい（確認する）"><span class="box"><span class="ttl">書いてもらってよい</span><span class="sub">できたものを確認する</span></span></label>
+<label class="opt"><input type="radio" name="text" value="自分で用意したい部分がある"><span class="box"><span class="ttl">自分で用意したい部分がある</span><span class="sub">下の欄にどこか</span></span></label>
+</div>
+<label class="tl" for="hownote">補足（あれば）</label>
+<textarea id="hownote" name="hownote" placeholder="例：代表あいさつは自分で書きたい"></textarea>
+<p class="note">※ 今のホームページ・サーバー・ドメインのログイン情報は、ここには書かないでください。お渡しの方法は別にご相談させてください。</p>
+</section>
+
+<p class="part">Ⅳ　そのほか</p>
+
+<section class="q">
+<h2><span class="n">11</span>ほかに教えてください（あれば）</h2>
 <label class="tl" for="like">「こんな感じが好き」というサイト（URLと、どこが好きか）</label>
 <textarea id="like" name="like"></textarea>
 <label class="tl" for="ng">「こうはしたくない」という雰囲気や色</label>
@@ -207,7 +296,7 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 
 <div class="send">
 <button type="submit" class="primary">回答をまとめる</button>
-<p class="warn" id="warn">1・4が選ばれていません。迷ったら近いものを選んでください。</p>
+<p class="warn" id="warn">3・6が選ばれていません。迷ったら近いものを選んでください。</p>
 </div>
 </form>
 
@@ -302,18 +391,23 @@ document.getElementById('f').addEventListener('submit',function(e){
  e.preventDefault();
  var miss=!document.querySelector('input[name="dir"]:checked')||!document.querySelector('input[name="pal"]:checked');
  document.getElementById('warn').style.display=miss?'block':'none';
- if(miss){document.querySelector('.q').scrollIntoView({behavior:'smooth'});return}
+ if(miss){document.querySelectorAll('.q')[2].scrollIntoView({behavior:'smooth'});return}
  var ws=[].map.call(wbox.querySelectorAll('input:checked'),function(x){return x.value}).join('・')||'（未回答）';
 var likes=[],ngs=[];MOODS.forEach(function(m,i){var c=document.querySelector('input[name="mood'+(i+1)+'"]:checked');if(c){(c.value==='like'?likes:ngs).push(CIR[i]+m[0])}});
 var prs=PAIRS.map(function(p,i){return '　'+p[0]+'：'+val('pr'+i)}).join('\n');
+var ctas=[].map.call(document.querySelectorAll('input[name="cta"]:checked'),function(x){return x.value}).join('・')||'（未回答）';
 text='【ハーリンク HPアンケート】\n'+
- '1. デザインの方向：'+val('dir')+'\n　メモ：'+txt('dirnote')+'\n'+
- '2. 好きな雰囲気：'+(likes.join('、')||'（なし）')+'\n　苦手な雰囲気：'+(ngs.join('、')||'（なし）')+'\n　好きなところ：'+txt('moodnote')+'\n'+
- '3. 細かい好み\n'+prs+'\n'+
- '4. メインの青：'+val('pal')+'\n'+
- '5. 雰囲気の言葉：'+ws+'\n'+
- '6. ロゴの青緑：'+val('logo')+'\n'+
- '7. 好きなサイト：'+txt('like')+'\n　したくない雰囲気：'+txt('ng')+'\n　そのほか：'+txt('free');
+ '1. 方向の確認：'+val('sum')+'\n　直したいところ：'+txt('sumnote')+'\n'+
+ '2. キャッチ：'+val('catch')+'\n　メモ：'+txt('catchnote')+'\n'+
+ '3. デザインの方向：'+val('dir')+'\n　メモ：'+txt('dirnote')+'\n'+
+ '4. 好きな雰囲気：'+(likes.join('、')||'（なし）')+'\n　苦手な雰囲気：'+(ngs.join('、')||'（なし）')+'\n　好きなところ：'+txt('moodnote')+'\n'+
+ '5. 細かい好み\n'+prs+'\n'+
+ '6. メインの青：'+val('pal')+'\n'+
+ '7. 雰囲気の言葉：'+ws+'\n'+
+ '8. ロゴの青緑：'+val('logo')+'\n'+
+ '9. ボタン：'+ctas+'\n　受け取るメール：'+txt('mail')+'\n　公式LINE：'+txt('line')+'\n　SNS：'+txt('sns')+'\n　電話：'+txt('tel')+'\n'+
+ '10. 確認する方：'+val('who')+'\n　文章：'+val('text')+'\n　補足：'+txt('hownote')+'\n'+
+ '11. 好きなサイト：'+txt('like')+'\n　したくない雰囲気：'+txt('ng')+'\n　そのほか：'+txt('free');
  document.getElementById('out').textContent=text;
  var r=document.getElementById('result');r.style.display='block';r.scrollIntoView({behavior:'smooth'});
 });
