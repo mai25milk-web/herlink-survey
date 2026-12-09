@@ -95,7 +95,17 @@ textarea:focus{outline:none;border-color:#1f6fc9}
 .sum dt{font-weight:700;font-size:14px;color:#1f2a3c}
 .sum dd{margin:0;font-size:15px;line-height:1.7}
 .catch{display:block;font-weight:700;font-size:17px;line-height:1.5;padding-right:32px}
-@media(max-width:560px){.sum div{grid-template-columns:1fr;gap:4px}}label.tl{display:block;font-weight:700;font-size:15px;margin:12px 0 6px}
+@media(max-width:560px){.sum div{grid-template-columns:1fr;gap:4px}}.howto{margin:16px 0 0;padding:14px 16px;background:#e8f1fb;border-left:4px solid #1f6fc9;border-radius:8px;font-size:15px;line-height:1.7;color:#1f2a3c}
+.howto b{color:#0f4f9a}
+.bgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:480px;margin:0 auto 12px}
+.bgrid label{position:relative;display:block;cursor:pointer}
+.bgrid input{position:absolute;opacity:0;pointer-events:none}
+.bgrid span{display:block;aspect-ratio:1;border-radius:8px;border:1px solid rgba(0,0,0,.06);transition:transform .1s}
+.bgrid input:checked+span{outline:3px solid #1f2a3c;outline-offset:2px;transform:scale(.94)}
+.bgrid input:checked+span::after{content:"";position:absolute;inset:0;margin:auto;width:26px;height:26px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231f2a3c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.bgrid input:focus-visible+span{outline:3px solid #1f6fc9;outline-offset:2px}
+.baxis{display:flex;justify-content:space-between;max-width:480px;margin:0 auto 6px;font-size:12px;color:#5a6577}
+label.tl{display:block;font-weight:700;font-size:15px;margin:12px 0 6px}
 .cnt{font-size:13px;color:#1f6fc9;font-weight:700}
 .send{margin-top:32px;text-align:center}
 button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 32px;font-size:16px;font-weight:700;min-height:48px}
@@ -138,20 +148,20 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 <header>
 <p class="en">HERLINK WEBSITE RENEWAL</p>
 <h1>ハーリンク様<br>新しいホームページのアンケート</h1>
-<p class="lead">はじめに、今回のホームページの方向をまとめました。合っているかをご確認ください。そのあと、デザインと色の好み、お問い合わせの受け先を伺います。近いものをタップで選んでください。10分ほどで終わります。<br>迷ったら「おまかせ」や空欄のままで大丈夫です。最後のボタンで、回答をLINEかコピーでお送りいただけます。</p>
+<p class="lead">はじめに、今回のホームページの概要をまとめました。そのあと、デザインの好みと、お問い合わせの受け先を伺います。5分ほどで終わります。分からないところは空欄のままで大丈夫です。</p>
+<p class="howto"><b>最後に「回答をまとめる」→「LINEで送る」を押していただくと、回答がこちらに届きます。</b><br>LINEが使えないときは「回答をコピーする」で、メールなどに貼り付けてお送りください。</p>
 </header>
 
 <form id="f" novalidate>
 
-<p class="part">Ⅰ　今回のホームページの方向</p>
+<p class="part">Ⅰ　今回のホームページについて</p>
 
 <section class="q">
 <h2><span class="n">1</span>今回のホームページの概要</h2>
-<p class="hint">面談と 1 to 1 シートから、こちらでまとめました。違うところがあれば教えてください。</p>
+<p class="hint">お打ち合わせ内容からこちらでまとめました。</p>
 <dl class="sum">
 <div><dt>来てほしい方</dt><dd>・女性向けの商品やサービスを持つ、国内の会社・お店（アパレル・美容・住宅・講座など）<br>・台湾に進出したい日本の会社<br>・日本に進出したい海外の会社</dd></div>
-<div><dt>役割</dt><dd>名刺交換やご紹介でご覧になった方が、実績とお客様の声を見て「ハーリンクにお願いしたい」と思い、お問い合わせにつながる</dd></div>
-<div><dt>見せ方</dt><dd>「SNSの会社」ではなく、「日本と世界の女性をターゲットにしたマーケティング会社」。SNS運用・ホームページ・台湾進出支援・日本進出支援を伝える</dd></div>
+<div><dt>役割</dt><dd>名刺交換やご紹介でご覧になった方に、ハーリンクの事業内容・実績・お客様の声がきちんと伝わる</dd></div>
 <div><dt>色合い・雰囲気</dt><dd>スタイリッシュで、青が基調。女性向けに強いが、甘すぎない（お客様は男女どちらもいるため）</dd></div>
 <div><dt>載せたい内容</dt><dd>お客様の声・実績の数字・チーム</dd></div>
 <div><dt>言語</dt><dd>日本語・英語・繁体字中国語で切り替え</dd></div>
@@ -164,25 +174,10 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 <textarea id="sumnote" name="sumnote" placeholder="例：いちばん来てほしいのは台湾進出の会社。チームは見せなくてよい"></textarea>
 </section>
 
-<section class="q">
-<h2><span class="n">2</span>最初の画面に出す言葉（キャッチ）は、どれが近いですか</h2>
-<p class="hint">ホームページを開いて最初に目に入る、いちばん大きな言葉です。あとから直せます。</p>
-<div class="grid">
-<label class="opt"><input type="radio" name="catch" value="今のまま「女性顧客の獲得に強い、日本と世界のマーケティングパートナー」"><span class="box"><span class="sub">今のホームページの言葉</span><span class="catch">女性顧客の獲得に強い、<br>日本と世界のマーケティングパートナー</span></span></label>
-<label class="opt"><input type="radio" name="catch" value="案「女性に選ばれる仕組みを、日本から世界へ」"><span class="box"><span class="sub">案（1 to 1 シートの「選ばれる仕組みを設計」から）</span><span class="catch">女性に選ばれる仕組みを、<br>日本から世界へ</span></span></label>
-<div class="grid g2">
-<label class="opt"><input type="radio" name="catch" value="おまかせ"><span class="box"><span class="ttl">おまかせ</span><span class="sub">2案のデザインで、いくつか試します</span></span></label>
-<label class="opt"><input type="radio" name="catch" value="自分で考えたい"><span class="box"><span class="ttl">ほかの言葉がよい</span><span class="sub">下の欄に書いてください</span></span></label>
-</div>
-</div>
-<label class="tl" for="catchnote">入れたい言葉・使いたくない言葉（あれば）</label>
-<textarea id="catchnote" name="catchnote" placeholder="例：「台湾」という言葉を入れたい"></textarea>
-</section>
-
-<p class="part">Ⅱ　デザインと色</p>
+<p class="part">Ⅱ　デザイン</p>
 
 <section class="q">
-<h2><span class="n">3</span>デザインイメージは、どちらが近いですか</h2>
+<h2><span class="n">2</span>デザインイメージは、どちらが近いですか</h2>
 <p class="hint">雰囲気と構成の参考です。文章・写真・ロゴはまねしません。</p>
 <div class="grid">
 <label class="opt"><input type="radio" name="dir" value="A案　信頼・人（明るい青＋人の写真）"><span class="box">
@@ -205,29 +200,24 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 </section>
 
 <section class="q">
-<h2><span class="n">4</span>この雰囲気は、好きですか・苦手ですか</h2>
-<p class="hint">いろいろな雰囲気のサイトを15個並べました。直感で「好き」「苦手」をタップしてください。どちらでもないものは、そのままで大丈夫です。色ではなく、<b>雰囲気</b>で選んでください（色はあとの質問で調整します）。</p>
-<p class="hint"><span class="cnt" id="mc">好き 0 ／ 苦手 0</span></p>
-<div class="grid g2" id="moods"></div>
-<label class="tl" for="moodnote">「好き」を選んだサイトの、どこが好きですか（あれば）</label>
-<textarea id="moodnote" name="moodnote" placeholder="例：⑨の女性の写真の明るさ、⑤のすっきりした余白"></textarea>
-</section>
-
-<section class="q">
-<h2><span class="n">5</span>細かい好みを、左右から選んでください</h2>
+<h2><span class="n">3</span>細かい好みを、左右から選んでください</h2>
 <p class="hint">近いほうをタップしてください。どちらでもよければ「どちらでも」で大丈夫です。</p>
 <div id="pairs"></div>
 </section>
 
 
 <section class="q">
-<h2><span class="n">6</span>メインの青を、1色選んでください</h2>
-<p class="hint">ホームページでいちばん多く使う青です（見出し・ボタン・帯など）。明るい青から濃い紺まで、順に並べました。近い色を1つ選んでください。背景や差し色は、選んだ青に合わせてこちらで組みます。</p>
-<div class="grid g4" id="blues"></div>
+<h2><span class="n">4</span>青色のイメージは、どれに近いですか</h2>
+<p class="hint">近いものを1つタップしてください。左ほど緑がかった青、右ほど紫がかった青です。上ほど明るく、下ほど濃くなります。</p>
+<div class="baxis"><span>← 緑がかった青</span><span>紫がかった青 →</span></div>
+<div class="bgrid" id="bgrid"></div>
+<div class="grid g2">
+<label class="opt"><input type="radio" name="blue" value="おまかせ"><span class="box"><span class="ttl">おまかせ</span></span></label>
+</div>
 </section>
 
 <section class="q">
-<h2><span class="n">7</span>雰囲気に近い言葉を、3つまで選んでください</h2>
+<h2><span class="n">5</span>雰囲気に近い言葉を、3つまで選んでください</h2>
 <p class="hint"><span class="cnt" id="wc">0</span> / 3 選択中</p>
 <div class="grid g4" id="words"></div>
 </section>
@@ -235,7 +225,7 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 <p class="part">Ⅲ　お問い合わせの受け先</p>
 
 <section class="q">
-<h2><span class="n">8</span>お問い合わせの受け先を教えてください</h2>
+<h2><span class="n">6</span>ホームページからのお問い合わせの受け先を教えてください</h2>
 <p class="hint">ホームページに載せる連絡先と、フォームの送り先です。分かるところだけで大丈夫です。</p>
 <label class="tl">ボタンにするもの（いくつでも）</label>
 <div class="grid g2" id="cta">
@@ -257,7 +247,7 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 <p class="part">Ⅳ　そのほか</p>
 
 <section class="q">
-<h2><span class="n">9</span>ほかに教えてください（あれば）</h2>
+<h2><span class="n">7</span>他にもご要望があれば教えてください</h2>
 <label class="tl" for="like">「こんな感じが好き」というサイト（URLと、どこが好きか）</label>
 <textarea id="like" name="like"></textarea>
 <label class="tl" for="ng">「こうはしたくない」という雰囲気や色</label>
@@ -268,7 +258,7 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 
 <div class="send">
 <button type="submit" class="primary">回答をまとめる</button>
-<p class="warn" id="warn">3・6が選ばれていません。迷ったら近いものを選んでください。</p>
+<p class="warn" id="warn">2（デザインイメージ）が選ばれていません。迷ったら近いものを選んでください。</p>
 </div>
 </form>
 
@@ -284,37 +274,7 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 </div>
 
 <script>
-var PALS=[
- {name:'ロイヤルブルー × ピンク・ミント',c:[['#fef2f4','淡いピンク',2],['#164fb7','ロイヤルブルー',3],['#ef839b','ピンク',1],['#2ccd95','ミント',1]],sub:'PERSOL MIRAIZ の色。女性向けを甘くしすぎない',hb:'#164fb7',ht:'#fff',b:'#164fb7',s:'#fef2f4',a:'#ef839b',a2:'#2ccd95',bg:'#ffffff',t:'#1f2a3c',dk:1},
- {name:'淡い青 × 赤・ピーチ',c:[['#dcebfd','淡い青',3],['#1f2a3c','紺（文字）',1],['#fcdbbc','ピーチ',1.5],['#dc154a','赤',1]],sub:'HERSTORY の色（女性向けマーケティングの会社）',hb:'#dcebfd',ht:'#1f2a3c',b:'#dc154a',s:'#f3f6fe',a:'#fcdbbc',bg:'#ffffff',t:'#1f2a3c'},
- {name:'青 × ピンクベージュ',c:[['#e2d6d6','ピンクベージュ',3],['#0a6ecb','青',3]],sub:'Goodpatch Anywhere の色。青1色を温かい地に',hb:'#0a6ecb',ht:'#fff',b:'#0a6ecb',s:'#e2d6d6',a:'#e2d6d6',bg:'#ffffff',t:'#1f2a3c',dk:1},
- {name:'水色 × 紺・ベージュ',c:[['#d2eff8','水色',3],['#0b3364','紺',2],['#0091db','青',1],['#cda37b','ベージュ',1]],sub:'JAFTAS の色。信頼感と親しみやすさ',hb:'#d2eff8',ht:'#0b3364',b:'#0b3364',s:'#f5f5f5',a:'#0091db',a2:'#cda37b',bg:'#ffffff',t:'#0b3364'},
- {name:'淡い水色 × コバルト',c:[['#ebf6ff','淡い水色',3],['#bde1ff','水色',1.5],['#0164eb','コバルト',2],['#04376f','紺（文字）',1]],sub:'コサウェル の色。すっきり今っぽい',hb:'#ebf6ff',ht:'#04376f',b:'#0164eb',s:'#e4f3ff',a:'#bde1ff',bg:'#ffffff',t:'#04376f'},
- {name:'くすみ水色 × 青・青緑',c:[['#a5cfde','くすみ水色',3],['#2e5f9e','青',1.5],['#4681c3','明るい青',1],['#46bbbc','青緑',1]],sub:'丸の内イノベーションパートナーズ の色。今のロゴの青緑も入る',hb:'#a5cfde',ht:'#17324a',b:'#2e5f9e',s:'#a5cfde',a:'#46bbbc',a2:'#4681c3',bg:'#ffffff',t:'#17324a'},
- {name:'グレイッシュブルー × 黄・コーラル',c:[['#e2e9f4','グレイッシュブルー',3],['#738fb5','くすみ青',1],['#222222','黒（文字）',1],['#f0806c','コーラル',1],['#fce773','黄',1]],sub:'NewsPicks Brand Design の色。明るく遊び心',hb:'#e2e9f4',ht:'#222222',b:'#222222',s:'#e2e9f4',a:'#f0806c',a2:'#fce773',bg:'#ffffff',t:'#222222'},
- {name:'くすみブルー × 藤色',c:[['#ede6ed','藤色',3],['#5888ac','くすみブルー',3],['#92bdd1','水色',1]],sub:'上村様の 1 to 1 シートの色。上品・大人っぽい',hb:'#5888ac',ht:'#fff',b:'#3f6f94',s:'#ede6ed',a:'#92bdd1',bg:'#ffffff',t:'#2c3440',dk:1}
-];
-var LIGHT=[['1','淡い水色','やさしい・軽い','#d6ecfb'],['2','水色','爽やか・親しみ','#8cc8f0'],['3','明るい青','明るい・元気','#3d9be0'],['4','はっきりした青','信頼・ビジネス','#1f6fc9'],['5','深い青','知的・落ち着き','#1b3f8f'],['6','紺','高級感・重厚','#14224a']];
-var HUE=[['A','青緑','ナチュラル','#1aa59a'],['B','ターコイズ','海・リゾート','#1a93b8'],['C','まっすぐな青','王道・誠実','#1f7fd0'],['D','コバルト','鮮やか・先進的','#2c5fd6'],['E','群青','華やか・個性','#4a4fc9'],['F','紫寄りの青','上品・女性らしさ','#5b4bb0']];
-var SAT=[['ア','くすみ','大人っぽい','#8a9fb3'],['イ','ふつう','ほどよい','#4a83c4'],['ウ','鮮やか','目を引く','#0a6ee6']];
 var WORDS=['洗練された','知的','信頼感','やわらかい','華やか','グローバル','ナチュラル','力強い','親しみやすい','高級感','シンプル','先進的'];
-var MOODS=[
- ['イラストで爽やか','海と空のイラスト。軽やかで明るい','UMI','https://umi.design/'],
- ['水色の図形＋人の写真','やわらかい図形に人の写真を散らす','GA technologies','https://midcareer-recruit.ga-tech.co.jp/'],
- ['白地に青の丸','すっきり柔らかい。大きな見出し','Findy','https://findy.co.jp/'],
- ['パステルでふんわり','淡い色の丸。やさしい雰囲気','We-Being','https://we-being.net/'],
- ['白でシンプル','白地に文字だけ。余白たっぷり','Intersect','https://intersect.inc/'],
- ['大きなロゴと余白','名前を大きく、色は1色だけ','Goodpatch Anywhere','https://anywhere.goodpatch.com/'],
- ['細い線で知的','余白と細い線。上品で知的','SateBiz','https://satebiz.com/'],
- ['白地にカードで整理','事例をカードで見せるビジネスサイト','NewsPicks Brand Design','https://branddesign.newspicks.com/'],
- ['女性の写真で明るく','女性の写真と明るい背景。清潔感','HERSTORY','https://herstory.co.jp/'],
- ['人物写真を大きく','代表の写真を全面に。明朝の大きな文字','西開地 平','https://lea-lea.site/'],
- ['写真を並べて堂々と','オフィスの写真を大きく並べる','グローバル・リンク・マネジメント','https://www.global-link-m.com/'],
- ['写真で暗めにかっこよく','暗めの写真と英字。シャープ','FirstDigital','https://www.firstdigital.co.jp/'],
- ['大きな英字＋写真','英字の見出しを大きく。雑誌のよう','インフォバーン','https://www.infobahn.co.jp/'],
- ['文字を大胆に','鮮やかな青の文字を重ねる。強い個性','Neu','https://neu-ad.jp/'],
- ['情報いっぱい・数字','数字や実績、ロゴを多く見せる','CastMe!','https://castme.jp/']
-];
 var PAIRS=[
  ['写真','写真中心','イラスト・図形中心'],
  ['余白','余白たっぷり・すっきり','情報しっかり・にぎやか'],
@@ -323,31 +283,15 @@ var PAIRS=[
  ['英字','日本語中心','英字も大きく使う'],
  ['動き','動きは控えめ','動きをしっかり']
 ];
-var CIR='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯';
 function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var BLUES=["#a4dcf4", "#92d2f1", "#80c7ed", "#6fbbea", "#5eafe6", "#4da1e2", "#3c93de", "#2b85d9", "#2675ca", "#2467b6", "#225aa4", "#1f4d91", "#1c427f", "#19376d", "#162c5b", "#122349"];
-document.getElementById('blues').innerHTML=BLUES.map(function(x,i){var n=i+1;
- return '<label class="opt swbox bluebox"><input type="radio" name="pal" value="'+n+'（'+x+'）"><span class="box"><span class="sw" style="background:'+x+'"></span><span class="ttl">'+n+'</span></span></label>';
-}).join('')+'<label class="opt swbox bluebox"><input type="radio" name="pal" value="おまかせ"><span class="box"><span class="sw" style="background:repeating-linear-gradient(45deg,#eef2f7 0 8px,#fff 8px 16px)"></span><span class="ttl">おまかせ</span><span class="sub">ほかの答えから決めてください</span></span></label>';
-document.getElementById('moods').innerHTML=MOODS.map(function(m,i){var n=i+1;
- return '<div class="mood" id="mood'+n+'"><img src="img/mood/m'+(n<10?'0':'')+n+'.jpg" alt="'+esc(m[0])+'" loading="lazy">'+
- '<div class="mt">'+CIR[i]+' '+esc(m[0])+'</div><div class="ms">'+esc(m[1])+'<br><a href="'+m[3]+'" target="_blank" rel="noopener">'+esc(m[2])+'</a></div>'+
- '<div class="seg"><label><input type="radio" class="l" name="mood'+n+'" value="like"><span>好き</span></label><label><input type="radio" class="m" name="mood'+n+'" value="ng"><span>苦手</span></label></div></div>';
-}).join('');
-var mbox=document.getElementById('moods');
-mbox.addEventListener('click',function(e){var inp=e.target.closest('label')&&e.target.closest('label').querySelector('input');if(!inp)return;
- if(inp.checked&&inp.dataset.was==='1'){e.preventDefault();inp.checked=false;inp.dataset.was='0';upd();return}
- mbox.querySelectorAll('input[name="'+inp.name+'"]').forEach(function(x){x.dataset.was='0'});setTimeout(function(){inp.dataset.was=inp.checked?'1':'0';upd()},0)});
-function upd(){var l=0,g=0;MOODS.forEach(function(m,i){var c=document.querySelector('input[name="mood'+(i+1)+'"]:checked');var el=document.getElementById('mood'+(i+1));el.className='mood'+(c?(c.value==='like'?' like':' ng'):'');if(c){c.value==='like'?l++:g++}});document.getElementById('mc').textContent='好き '+l+' ／ 苦手 '+g}
 document.getElementById('pairs').innerHTML=PAIRS.map(function(p,i){
  return '<div class="pair"><div class="pt">'+esc(p[0])+'</div><div class="seg seg3">'+
  '<label><input type="radio" class="l" name="pr'+i+'" value="'+esc(p[1])+'"><span>'+esc(p[1])+'</span></label>'+
  '<label class="mid"><input type="radio" class="n" name="pr'+i+'" value="どちらでも"><span>どちらでも</span></label>'+
  '<label><input type="radio" class="l" name="pr'+i+'" value="'+esc(p[2])+'"><span>'+esc(p[2])+'</span></label></div></div>';
 }).join('');
-function sw(id,name,arr){document.getElementById(id).innerHTML=arr.map(function(x){
- return '<label class="opt swbox"><input type="radio" name="'+name+'" value="'+x[0]+'（'+x[1]+'）"><span class="box"><span class="sw" style="background:'+x[3]+'"></span><span class="ttl">'+x[0]+'</span><span class="sub">'+x[1]+'<br>'+x[2]+'</span></span></label>';}).join('')}
-
+var BGRID=[["#baebf3", "#bae0f3", "#bad5f3", "#baccf3", "#bac1f3"], ["#87dbe8", "#87c8e8", "#87b6e8", "#87a6e8", "#8794e8"], ["#4fc6d8", "#4fabd8", "#4f92d8", "#4f7bd8", "#4f62d8"], ["#2ba3b6", "#2b87b6", "#2b6eb6", "#2b57b6", "#2b3db6"], ["#1f6e7a", "#1f5c7a", "#1f4b7a", "#1f3c7a", "#1f2b7a"]];
+document.getElementById('bgrid').innerHTML=BGRID.map(function(row,r){return row.map(function(c,k){return '<label><input type="radio" name="blue" value="上から'+(r+1)+'段目・左から'+(k+1)+'列目（'+c+'）" aria-label="上から'+(r+1)+'段目・左から'+(k+1)+'列目"><span style="background:'+c+'"></span></label>'}).join('')}).join('');
 document.getElementById('words').innerHTML=WORDS.map(function(w){return '<label class="opt word"><input type="checkbox" name="w" value="'+w+'"><span class="box"><span class="ttl">'+w+'</span></span></label>'}).join('');
 var wbox=document.getElementById('words');
 wbox.addEventListener('change',function(e){var on=wbox.querySelectorAll('input:checked');if(on.length>3){e.target.checked=false;on=wbox.querySelectorAll('input:checked')}document.getElementById('wc').textContent=on.length});
@@ -356,23 +300,20 @@ function txt(id){var v=document.getElementById(id).value.trim();return v||'（�
 var text='';
 document.getElementById('f').addEventListener('submit',function(e){
  e.preventDefault();
- var miss=!document.querySelector('input[name="dir"]:checked')||!document.querySelector('input[name="pal"]:checked');
+ var miss=!document.querySelector('input[name="dir"]:checked');
  document.getElementById('warn').style.display=miss?'block':'none';
- if(miss){document.querySelectorAll('.q')[2].scrollIntoView({behavior:'smooth'});return}
+ if(miss){document.querySelectorAll('.q')[1].scrollIntoView({behavior:'smooth'});return}
  var ws=[].map.call(wbox.querySelectorAll('input:checked'),function(x){return x.value}).join('・')||'（未回答）';
-var likes=[],ngs=[];MOODS.forEach(function(m,i){var c=document.querySelector('input[name="mood'+(i+1)+'"]:checked');if(c){(c.value==='like'?likes:ngs).push(CIR[i]+m[0])}});
-var prs=PAIRS.map(function(p,i){return '　'+p[0]+'：'+val('pr'+i)}).join('\n');
-var ctas=[].map.call(document.querySelectorAll('input[name="cta"]:checked'),function(x){return x.value}).join('・')||'（未回答）';
-text='【ハーリンク HPアンケート】\n'+
+ var prs=PAIRS.map(function(p,i){return '　'+p[0]+'：'+val('pr'+i)}).join('\n');
+ var ctas=[].map.call(document.querySelectorAll('input[name="cta"]:checked'),function(x){return x.value}).join('・')||'（未回答）';
+ text='【ハーリンク HPアンケート】\n'+
  '1. 概要：'+val('sum')+'\n　直したいところ：'+txt('sumnote')+'\n'+
- '2. キャッチ：'+val('catch')+'\n　メモ：'+txt('catchnote')+'\n'+
- '3. デザインイメージ：'+val('dir')+'\n　メモ：'+txt('dirnote')+'\n'+
- '4. 好きな雰囲気：'+(likes.join('、')||'（なし）')+'\n　苦手な雰囲気：'+(ngs.join('、')||'（なし）')+'\n　好きなところ：'+txt('moodnote')+'\n'+
- '5. 細かい好み\n'+prs+'\n'+
- '6. メインの青：'+val('pal')+'\n'+
- '7. 雰囲気の言葉：'+ws+'\n'+
- '8. ボタン：'+ctas+'\n　受け取るメール：'+txt('mail')+'\n　公式LINE：'+txt('line')+'\n　SNS：'+txt('sns')+'\n　電話：'+txt('tel')+'\n'+
- '9. 好きなサイト：'+txt('like')+'\n　したくない雰囲気：'+txt('ng')+'\n　そのほか：'+txt('free');
+ '2. デザインイメージ：'+val('dir')+'\n　メモ：'+txt('dirnote')+'\n'+
+ '3. 細かい好み\n'+prs+'\n'+
+ '4. 青色のイメージ：'+val('blue')+'\n'+
+ '5. 雰囲気の言葉：'+ws+'\n'+
+ '6. お問い合わせ　ボタン：'+ctas+'\n　受け取るメール：'+txt('mail')+'\n　公式LINE：'+txt('line')+'\n　SNS：'+txt('sns')+'\n　電話：'+txt('tel')+'\n'+
+ '7. ご要望　好きなサイト：'+txt('like')+'\n　したくない雰囲気：'+txt('ng')+'\n　そのほか：'+txt('free');
  document.getElementById('out').textContent=text;
  var r=document.getElementById('result');r.style.display='block';r.scrollIntoView({behavior:'smooth'});
 });
