@@ -154,7 +154,7 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 <p class="lead">この度はホームページ制作をお任せいただき、ありがとうございます。<br>誠心誠意取り組ませていただきます！</p>
 <p class="lead">制作にあたり、イメージのすり合わせのために下記の質問にお答えください。分からない点は空欄で問題ございません。</p>
 <p class="lead">何卒よろしくお願いいたします。</p>
-<p class="howto"><b>最後に「回答をまとめる」→「LINEで送る」を押していただくと、回答がこちらに届きます。</b><br>LINEが使えないときは「回答をコピーする」で、メールやMessengerなどに貼り付けてお送りください。</p>
+<p class="howto"><b>最後に「回答をまとめる」→「回答をコピーする」を押して、Messengerに貼り付けてお送りください。</b></p>
 </header>
 
 <form id="f" novalidate>
@@ -274,10 +274,9 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 <h2>ありがとうございます。この内容をお送りください</h2>
 <pre id="out"></pre>
 <div class="btns">
-<button type="button" class="line" id="lineBtn">LINEで送る</button>
 <button type="button" class="copy" id="copyBtn">回答をコピーする</button>
 </div>
-<p class="note">「コピー」の場合は、メールやメッセージに貼り付けてお送りください。回答は直せます。上に戻って選び直し、もう一度「回答をまとめる」を押してください。</p>
+<p class="note">コピーした回答を、Messengerに貼り付けてお送りください。回答は直せます。上に戻って選び直し、もう一度「回答をまとめる」を押してください。</p>
 </section>
 </div>
 
@@ -323,7 +322,6 @@ document.getElementById('f').addEventListener('submit',function(e){
  document.getElementById('out').textContent=text;
  var r=document.getElementById('result');r.style.display='block';r.scrollIntoView({behavior:'smooth'});
 });
-document.getElementById('lineBtn').addEventListener('click',function(){location.href='https://line.me/R/msg/text/?'+encodeURIComponent(text)});
 document.getElementById('copyBtn').addEventListener('click',function(){
  var b=this;function done(){b.textContent='コピーしました';setTimeout(function(){b.textContent='回答をコピーする'},2000)}
  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,fallback)}else{fallback()}
