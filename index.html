@@ -85,6 +85,7 @@ h1{margin:8px 0 16px;font-size:24px;line-height:1.5}
 .g4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:560px){.g4{grid-template-columns:repeat(3,1fr)}}
 textarea{width:100%;min-height:88px;border:2px solid #e1e6ee;border-radius:12px;padding:12px;font:inherit;font-size:16px;resize:vertical}
+textarea.s{min-height:64px}
 textarea:focus{outline:none;border-color:#1f6fc9}
 .ipt{width:100%;min-height:48px;border:2px solid #e1e6ee;border-radius:12px;padding:10px 12px;font:inherit;font-size:16px}
 .ipt:focus{outline:none;border-color:#1f6fc9}
@@ -148,7 +149,7 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 <header>
 <p class="en">HERLINK WEBSITE RENEWAL</p>
 <h1>ハーリンク様<br>新しいホームページのアンケート</h1>
-<p class="lead">はじめに、今回のホームページの概要をまとめました。そのあと、デザインの好みと、お問い合わせの受け先を伺います。5分ほどで終わります。分からないところは空欄のままで大丈夫です。</p>
+<p class="lead">はじめに、今回のホームページの概要をまとめました。そのあと、ハーリンクの強み、デザインの好み、お問い合わせの受け先を伺います。5分ほどで終わります。分からないところは空欄のままで大丈夫です。</p>
 <p class="howto"><b>最後に「回答をまとめる」→「LINEで送る」を押していただくと、回答がこちらに届きます。</b><br>LINEが使えないときは「回答をコピーする」で、メールなどに貼り付けてお送りください。</p>
 </header>
 
@@ -174,10 +175,23 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 <textarea id="sumnote" name="sumnote" placeholder="例：いちばん来てほしいのは台湾進出の会社。チームは見せなくてよい"></textarea>
 </section>
 
+<section class="q">
+<h2><span class="n">2</span>ハーリンクの強みを3つ教えてください</h2>
+<p class="hint">ホームページの「選ばれる理由」とキャッチを考える材料にします。短い言葉で大丈夫です。</p>
+<label class="tl" for="str1">強み1</label>
+<textarea class="s" id="str1" name="str1" placeholder="例：女性のお客様が「素敵」と感じる世界観をつくれる"></textarea>
+<label class="tl" for="str2">強み2</label>
+<textarea class="s" id="str2" name="str2"></textarea>
+<label class="tl" for="str3">強み3</label>
+<textarea class="s" id="str3" name="str3"></textarea>
+<label class="tl" for="voice">お客様からよく言われること・選ばれた理由（あれば）</label>
+<textarea id="voice" name="voice" placeholder="例：「話が早い」「女性目線の提案が的確」と言われる"></textarea>
+</section>
+
 <p class="part">Ⅱ　デザイン</p>
 
 <section class="q">
-<h2><span class="n">2</span>デザインイメージは、どちらが近いですか</h2>
+<h2><span class="n">3</span>デザインイメージは、どちらが近いですか</h2>
 <p class="hint">雰囲気と構成の参考です。文章・写真・ロゴはまねしません。</p>
 <div class="grid">
 <label class="opt"><input type="radio" name="dir" value="A案　信頼・人（明るい青＋人の写真）"><span class="box">
@@ -200,14 +214,14 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 </section>
 
 <section class="q">
-<h2><span class="n">3</span>細かい好みを、左右から選んでください</h2>
+<h2><span class="n">4</span>細かい好みを、左右から選んでください</h2>
 <p class="hint">近いほうをタップしてください。どちらでもよければ「どちらでも」で大丈夫です。</p>
 <div id="pairs"></div>
 </section>
 
 
 <section class="q">
-<h2><span class="n">4</span>雰囲気に近い言葉を、3つまで選んでください</h2>
+<h2><span class="n">5</span>雰囲気に近い言葉を、3つまで選んでください</h2>
 <p class="hint"><span class="cnt" id="wc">0</span> / 3 選択中</p>
 <div class="grid g4" id="words"></div>
 </section>
@@ -215,7 +229,7 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 <p class="part">Ⅲ　お問い合わせの受け先</p>
 
 <section class="q">
-<h2><span class="n">5</span>ホームページからのお問い合わせの受け先を教えてください</h2>
+<h2><span class="n">6</span>ホームページからのお問い合わせの受け先を教えてください</h2>
 <p class="hint">ホームページに載せる連絡先と、フォームの送り先です。分かるところだけで大丈夫です。</p>
 <label class="tl">ボタンにするもの（いくつでも）</label>
 <div class="grid g2" id="cta">
@@ -237,7 +251,7 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 <p class="part">Ⅳ　そのほか</p>
 
 <section class="q">
-<h2><span class="n">6</span>他にもご要望があれば教えてください</h2>
+<h2><span class="n">7</span>他にもご要望があれば教えてください</h2>
 <label class="tl" for="like">「こんな感じが好き」というサイト（URLと、どこが好きか）</label>
 <textarea id="like" name="like"></textarea>
 <label class="tl" for="ng">「こうはしたくない」という雰囲気や色</label>
@@ -248,7 +262,7 @@ button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:16px 
 
 <div class="send">
 <button type="submit" class="primary">回答をまとめる</button>
-<p class="warn" id="warn">2（デザインイメージ）が選ばれていません。迷ったら近いものを選んでください。</p>
+<p class="warn" id="warn">3（デザインイメージ）が選ばれていません。迷ったら近いものを選んでください。</p>
 </div>
 </form>
 
@@ -290,17 +304,18 @@ document.getElementById('f').addEventListener('submit',function(e){
  e.preventDefault();
  var miss=!document.querySelector('input[name="dir"]:checked');
  document.getElementById('warn').style.display=miss?'block':'none';
- if(miss){document.querySelectorAll('.q')[1].scrollIntoView({behavior:'smooth'});return}
+ if(miss){document.querySelectorAll('.q')[2].scrollIntoView({behavior:'smooth'});return}
  var ws=[].map.call(wbox.querySelectorAll('input:checked'),function(x){return x.value}).join('・')||'（未回答）';
  var prs=PAIRS.map(function(p,i){return '　'+p[0]+'：'+val('pr'+i)}).join('\n');
  var ctas=[].map.call(document.querySelectorAll('input[name="cta"]:checked'),function(x){return x.value}).join('・')||'（未回答）';
  text='【ハーリンク HPアンケート】\n'+
  '1. 概要：'+val('sum')+'\n　直したいところ：'+txt('sumnote')+'\n'+
- '2. デザインイメージ：'+val('dir')+'\n　メモ：'+txt('dirnote')+'\n'+
- '3. 細かい好み\n'+prs+'\n'+
- '4. 雰囲気の言葉：'+ws+'\n'+
- '5. お問い合わせ　ボタン：'+ctas+'\n　受け取るメール：'+txt('mail')+'\n　公式LINE：'+txt('line')+'\n　SNS：'+txt('sns')+'\n　電話：'+txt('tel')+'\n'+
- '6. ご要望　好きなサイト：'+txt('like')+'\n　したくない雰囲気：'+txt('ng')+'\n　そのほか：'+txt('free');
+ '2. 強み\n　1）'+txt('str1')+'\n　2）'+txt('str2')+'\n　3）'+txt('str3')+'\n　お客様から言われること：'+txt('voice')+'\n'+
+ '3. デザインイメージ：'+val('dir')+'\n　メモ：'+txt('dirnote')+'\n'+
+ '4. 細かい好み\n'+prs+'\n'+
+ '5. 雰囲気の言葉：'+ws+'\n'+
+ '6. お問い合わせ　ボタン：'+ctas+'\n　受け取るメール：'+txt('mail')+'\n　公式LINE：'+txt('line')+'\n　SNS：'+txt('sns')+'\n　電話：'+txt('tel')+'\n'+
+ '7. ご要望　好きなサイト：'+txt('like')+'\n　したくない雰囲気：'+txt('ng')+'\n　そのほか：'+txt('free');
  document.getElementById('out').textContent=text;
  var r=document.getElementById('result');r.style.display='block';r.scrollIntoView({behavior:'smooth'});
 });
